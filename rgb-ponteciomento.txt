@@ -1,0 +1,22 @@
+// C++ code
+int pinVermelho = 11;
+int pinVerde = 9;
+int pinAzul = 10;
+
+int potVermelho = A0;
+
+void setup()
+{
+  pinMode(pinVermelho, OUTPUT);
+  pinMode(pinVerde, OUTPUT);
+  pinMode(pinAzul, OUTPUT);
+}
+
+void loop()
+{
+  int valorVermelho = analogRead(potVermelho);
+  
+  int pwmVermelho = map(valorVermelho, 0, 1023, 0, 255);
+  
+ analogWrite(pinVermelho, pwmVermelho);
+}  
